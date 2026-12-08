@@ -33,7 +33,7 @@
     "https://www.sasquatchpestcontrol.com/es/areas-de-servicio/sumas/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/locations/acme/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/locations/alger/": "2026-11-12",
-    "https://www.sasquatchpestcontrol.com/locations/bellingham/": "2026-11-12",
+    "https://www.sasquatchpestcontrol.com/locations/bellingham/": "2026-12-03",
     "https://www.sasquatchpestcontrol.com/locations/birch-bay/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/locations/blaine/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/locations/bow/": "2026-11-12",
@@ -251,7 +251,7 @@
     "https://www.sasquatchpestcontrol.com/locations/lynden/north-prairie/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/locations/lynden/pepin-creek/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/locations/lynden/sterling-meadows/": "2026-11-12",
-    "https://www.sasquatchpestcontrol.com/": "2026-11-12",
+    "https://www.sasquatchpestcontrol.com/": "2026-12-03",
     "https://www.sasquatchpestcontrol.com/about/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/awards/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/blog/": "2026-11-12",
@@ -279,7 +279,7 @@
     "https://www.sasquatchpestcontrol.com/pest-library/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/privacy/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/reviews/": "2026-11-12",
-    "https://www.sasquatchpestcontrol.com/services/": "2026-11-12",
+    "https://www.sasquatchpestcontrol.com/services/": "2026-12-03",
     "https://www.sasquatchpestcontrol.com/trusted-partners/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/videos/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/videos/autumn-film/": "2026-11-12",
@@ -410,6 +410,10 @@
     "https://www.sasquatchpestcontrol.com/services/vole-control/": "2026-11-12"
   },
   "runs": [
+    {
+      "at": "2026-12-08T00:48:59.967Z",
+      "count": 3
+    },
     {
       "at": "2026-11-16T03:11:52.831Z",
       "count": 5
