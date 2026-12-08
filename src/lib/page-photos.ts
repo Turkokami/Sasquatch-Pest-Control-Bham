@@ -165,7 +165,7 @@ const PINNED: Record<string, string[]> = {
   '/services/exclusion-and-repairs/': [
     '/img/gallery/screened-roof-vents-along-a-ridge.jpg',
     '/img/gallery/flush-mount-dryer-vent-covers-on-siding.jpg',
-    '/img/gallery/g27109.jpg',
+    '/img/gallery/black-powder-coated-aluminum-crawlspace-door-whatcom-county-wa.jpg',
     '/img/gallery/evan-friese-fitting-an-exhaust-vent-cover.jpg',
     /* The fifth slot scored its way to a photograph of wet insulation, which
        is not what this page is selling. Finished metalwork instead. */

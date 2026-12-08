@@ -214,6 +214,18 @@ if (collapsed) {
   console.log(`collapsed ${collapsed} chain(s) through a superseded blog post`);
 }
 
+/* ---- renamed gallery photographs (7 Dec 2026) ----
+   142 gallery files kept the archive's numeric names (g26617.jpg) and told a
+   crawler nothing. They were renamed from their own alt text, and the old
+   URLs 301 to the new ones so the image index carries over rather than
+   restarting. src/data/image-renames.json is the single source. */
+const imageRenames = JSON.parse(
+  fs.readFileSync(path.join(root, 'src', 'data', 'image-renames.json'), 'utf8'),
+);
+for (const [from, to] of Object.entries(imageRenames)) {
+  redirects.push({ from, to, code: 301 });
+}
+
 /* ---- integrity checks: no chains, no duplicate sources, no self-loops ---- */
 const bySource = new Map();
 const targets = new Set(redirects.map((r) => r.to));

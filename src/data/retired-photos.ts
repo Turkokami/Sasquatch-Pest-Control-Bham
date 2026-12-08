@@ -16,25 +16,25 @@
  * image is the owner's call, not a build's.
  * ------------------------------------------------------------------------ */
 export const BIRD_WORK_IMAGES = new Set<string>([
-  '/img/gallery/g27717.jpg',
-  '/img/gallery/g27715.jpg',
-  '/img/gallery/g27714.jpg',
-  '/img/gallery/g27713.jpg',
+  '/img/gallery/concrete-ledge-commercial-building-targeted-bird-whatcom-county-wa.jpg',
+  '/img/gallery/jcb-scissor-lift-positioned-bird-exclusion-whatcom-county-wa.jpg',
+  '/img/gallery/jcb-scissor-lift-set-pest-exclusion-whatcom-county-wa.jpg',
+  '/img/gallery/bird-exclusion-netting-installed-opening-commercial-whatcom-county-wa.jpg',
   /* Found 21 Sep 2026 by the photo-label audit: filed as exclusion mesh over a
      stucco gap, and actually commercial bird netting on a ceiling beam. Bird
      work is retired, so it goes with the rest of that job rather than being
      relabeled. */
-  '/img/gallery/g27712.jpg',
-  '/img/gallery/g27716.jpg',
-  '/img/gallery/g27731.jpg',
-  '/img/gallery/g27730.jpg',
-  '/img/gallery/g27729.jpg',
-  '/img/gallery/g27728.jpg',
-  '/img/gallery/g27727.jpg',
-  '/img/gallery/g27726.jpg',
-  '/img/gallery/g27724.jpg',
-  '/img/gallery/g27723.jpg',
-  '/img/gallery/g27722.jpg',
-  '/img/gallery/g27721.jpg',
-  '/img/gallery/g27719.jpg',
+  '/img/gallery/exclusion-mesh-installed-gap-stucco-wall-whatcom-county-wa.jpg',
+  '/img/gallery/technician-jcb-scissor-lift-performing-commercial-whatcom-county-wa.jpg',
+  '/img/gallery/technician-scissor-lift-performing-commercial-exclusion-whatcom-county-wa.jpg',
+  '/img/gallery/installing-bird-exclusion-netting-tension-cables-whatcom-county-wa.jpg',
+  '/img/gallery/crew-performing-bird-exclusion-scissor-lift-whatcom-county-wa.jpg',
+  '/img/gallery/bird-exclusion-netting-installed-commercial-buildings-whatcom-county-wa.jpg',
+  '/img/gallery/technicians-scissor-lift-installing-bird-exclusion-whatcom-county-wa.jpg',
+  '/img/gallery/bird-exclusion-netting-installed-arched-ceiling-whatcom-county-wa.jpg',
+  '/img/gallery/technician-scissor-lift-installing-bird-exclusion-whatcom-county-wa.jpg',
+  '/img/gallery/technician-lift-installing-bird-netting-windowed-whatcom-county-wa.jpg',
+  '/img/gallery/bird-exclusion-netting-installed-commercial-buildings-whatcom-county-wa-2.jpg',
+  '/img/gallery/bird-exclusion-netting-installed-commercial-corridor-whatcom-county-wa.jpg',
+  '/img/gallery/technicians-lift-performing-commercial-bird-exclusion-whatcom-county-wa.jpg',
 ]);

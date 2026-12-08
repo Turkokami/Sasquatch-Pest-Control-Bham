@@ -82,7 +82,13 @@ for (const file of files) {
     if (fs.existsSync(target) && fs.statSync(target).mtimeMs >= srcTime) { skipped++; continue; }
     fs.mkdirSync(path.dirname(target), { recursive: true });
     try {
-      await sharp(file).resize({ width: w, withoutEnlargement: true }).webp({ quality: QUALITY }).toFile(target);
+      /* keepMetadata() carries the source's XMP rights block (creator, credit,
+         copyright, license URL) into every variant. Browsers and crawlers
+         load these WebP files far more often than the original JPG, and
+         sharp strips all metadata by default, so without it the variants
+         were anonymous. Sources are scrubbed of GPS before they land in
+         public/img, so nothing location-bearing is carried forward. */
+      await sharp(file).keepMetadata().resize({ width: w, withoutEnlargement: true }).webp({ quality: QUALITY }).toFile(target);
       made++;
     } catch (e) { failed++; console.warn(`  failed ${rel} @${w}: ${e.message}`); }
   }

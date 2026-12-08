@@ -704,7 +704,9 @@ const NOT_OURS = ['/img/awards/', '/img/press/', '/img/partners/', '/img/network
 function imageLicense(src: string) {
   if (NOT_OURS.some((dir) => src.startsWith(dir))) return {};
   return {
-    creator: { '@id': ID.local },
+    /* Inline Organization, not an @id reference: Search Console reported the
+       reference form as "Invalid object type for field creator". */
+    creator: { '@type': 'Organization', name: business.name, url: `${SITE}/` },
     creditText: business.name,
     copyrightNotice: `© ${new Date().getFullYear()} ${isReady(business.legalName) ? business.legalName : business.name}`,
     license: `${SITE}/image-use/`,
