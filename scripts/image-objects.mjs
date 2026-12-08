@@ -19,10 +19,7 @@
  * WHAT GETS DECLARED. Only images inside <main>, and only from the folders of
  * photographs this company took (PHOTO_DIRS, PHOTO_FILES). Award badges,
  * press marks and partner logos are NOT in those folders and never get a
- * license claim — the same rule as imageLicense() in src/lib/schema.ts. The
- * pest-library macro photographs (/img/pests/) are also left out until their
- * origin is confirmed one by one; two are the owner's phone shots, the rest
- * are unverified, and a copyright claim is not something to guess at.
+ * license claim — the same rule as imageLicense() in src/lib/schema.ts.
  *
  * An image the graph already declares (the #primaryimage node) is skipped,
  * so no photograph is described twice.
@@ -35,16 +32,13 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const SITE = 'https://www.sasquatchpestcontrol.com';
 
-const PHOTO_DIRS = ['/img/gallery/', '/img/work/', '/img/team/', '/img/video/'];
-const PHOTO_FILES = new Set([
-  '/img/sasquatch-hero-banner.jpg',
-  '/img/sasquatch-team-and-trucks.jpg',
-  '/img/kristofer-elling.jpg',
-  '/img/tyson-elling.jpg',
-  '/img/rodent-entry-points-infographic.jpg',
-]);
+/* Every photograph under /img/ is the owner's own work (confirmed by the
+   owner, 8 Dec 2026), including the pest-library macros and the scene
+   photographs. The only exclusions are third-party marks — the same list as
+   NOT_OURS in src/lib/schema.ts — and the logo, which already has its node. */
+const NOT_OURS = ['/img/awards/', '/img/press/', '/img/partners/', '/img/network/', '/img/_r/'];
 const isOurPhoto = (src) =>
-  /\.jpe?g$/i.test(src) && (PHOTO_FILES.has(src) || PHOTO_DIRS.some((d) => src.startsWith(d)));
+  /^\/img\/.+\.jpe?g$/i.test(src) && !NOT_OURS.some((d) => src.startsWith(d)) && !/logo/i.test(src);
 
 const decode = (s) =>
   s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#x27;/g, "'").replace(/&lt;/g, '<')
@@ -78,7 +72,10 @@ for (const file of walk(dist)) {
   if (!Array.isArray(nodes)) continue;
 
   const business = nodes.find((n) => [].concat(n['@type'] ?? []).includes('LocalBusiness'));
-  const page = nodes.find((n) => [].concat(n['@type'] ?? []).includes('WebPage') || n['@type'] === 'CollectionPage' || n['@type'] === 'AboutPage' || n['@type'] === 'ContactPage');
+  /* The page's own node is the one anchored at #webpage. Its type varies —
+     WebPage, CollectionPage, Article, BlogPosting — so match on the anchor,
+     not the type; matching on type missed every Article-typed page. */
+  const page = nodes.find((n) => typeof n['@id'] === 'string' && n['@id'].endsWith('#webpage'));
   if (!business || !page?.url) continue;
 
   const already = new Set(nodes.filter((n) => n['@type'] === 'ImageObject').map((n) => n.contentUrl ?? n.url));
