@@ -2102,6 +2102,11 @@
       "permanent": true
     },
     {
+      "source": "/privacy-policy/",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
       "source": "/img/gallery/g27532.jpg",
       "destination": "/img/gallery/hornet-nest-built-backyard-bush-whatcom-county-wa.jpg",
       "permanent": true

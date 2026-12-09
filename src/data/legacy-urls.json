@@ -94,7 +94,8 @@
     "",
     "Also 11 Nov 2026: leave-a-review moved from /contact/ to the new /review/.",
     "53 impressions, but it is the one legacy URL whose subject the new site now",
-    "has an exact page for."
+    "has an exact page for.",
+    "privacy-policy -> /privacy/ added 9 Dec 2026. Not in the live inventory above (that came from the WordPress sitemap index), but the September coverage export records it as NOT COVERED with 7 impressions, and /privacy/ is the page it wants. /terms-conditions/ is the other uncovered page there - 33 impressions, 2 clicks, position 14 - and is deliberately NOT redirected: this site has no terms page, and pointing a terms URL at the privacy page answers a legal question with the wrong document. That needs a page the owner approves, not a rule."
   ],
   "map": {
     "meridian-bellingham-wa-pest-control": "/locations/bellingham/",
@@ -341,7 +342,8 @@
     "pest-control-ferndale-wa": "/locations/ferndale/",
     "contact-us-thank-you": "/contact/",
     "🕷️-tiny-black-spiders-in-washington-state-what-you-need-to-know-🕸": "/services/spider-control/",
-    "%F0%9F%95%B7%EF%B8%8F-tiny-black-spiders-in-washington-state-what-you-need-to-know-%F0%9F%95%B8": "/services/spider-control/"
+    "%F0%9F%95%B7%EF%B8%8F-tiny-black-spiders-in-washington-state-what-you-need-to-know-%F0%9F%95%B8": "/services/spider-control/",
+    "privacy-policy": "/privacy/"
   },
   "unchanged": [
     "",
