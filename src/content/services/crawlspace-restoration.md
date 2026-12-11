@@ -177,9 +177,12 @@ We are a small local company. Being straight about the limits of that is more
 useful to you than pretending there are none.
 
 **Ours.** Cleanout, contaminated material removal, surface treatment, vapor
-barrier, vent screening and repair, access doors, insulation removal and
-replacement at normal residential scale, and the
-[exclusion work](/services/exclusion-and-repairs/) that keeps it closed.
+barrier, vent screening and repair, access doors, **crawlspace** insulation
+removal and replacement at normal residential scale, and the
+[exclusion work](/services/exclusion-and-repairs/) that keeps it closed. Attic
+insulation is the one that is not ours: an insulation crew we work with does the
+removal and replacement up there, and
+[attic insulation](/services/attic-insulation/) sets out who does which part.
 
 **Handed to a local insulation contractor we work with.** Where the insulation
 side of a job is beyond what a small crew should take on — a large footprint, a

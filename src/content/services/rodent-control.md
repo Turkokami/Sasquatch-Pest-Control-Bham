@@ -3,7 +3,7 @@ service: rodent-control
 title: "Mouse & Rat Exterminator in Bellingham, WA"
 description: "Rodent control and mouse exterminator service for Bellingham and Whatcom County — exclusion, trapping and crawlspace cleanup. Call or text 360-410-2199."
 h1: "Mice & Rat Exterminator in Bellingham & Whatcom County"
-answer: "Rodent control here is exclusion first and trapping second. We find how they are getting in, seal those entries, trap the animals already inside, then clean up the contamination they left. Trapping alone empties a house temporarily; sealing a quarter-inch gap in the foundation is what actually ends it."
+answer: "Rodent control here is exclusion-first: the money goes into sealing, not into endless trapping. We map every entry, trap the animals already inside, confirm it has gone quiet, then seal those entries and clean up the contamination. Trapping alone empties a house temporarily; closing a quarter-inch gap is what ends it."
 expert: kristofer-elling
 ready: true
 factsTable:
@@ -65,13 +65,13 @@ closing the same gaps eight weeks earlier.
 Correct identification changes the work, so it is worth being specific rather
 than saying "rodents."
 
-**Norway rat.** The dominant rat here by a wide margin. Heavy-bodied, blunt
+**Norway rat.** The one our crews find most often here. Heavy-bodied, blunt
 nose, tail shorter than the body, and a burrower — which is why they turn up
 under slabs, decking, sheds and in crawlspaces rather than in attics. Droppings
 are large and blunt-ended, around three-quarters of an inch. If you have rats in
-Bellingham, this is almost certainly what you have.
+Bellingham, this is the likelier of the two.
 
-**Roof rat.** Present but far less common in this county. Slighter, pointed
+**Roof rat.** Established here too, and the one we come across less. Slighter, pointed
 nose, tail longer than the body, and a climber. When we do find them it is
 usually in attics and upper structure rather than crawlspaces, and often on
 properties with heavy tree contact to the roofline.
@@ -224,8 +224,17 @@ job that ends the problem, and it is where the money should go.
 
 **Trapping.** Snap traps and multi-catch devices set to the mapped routes, in
 the numbers the activity justifies. We return to check and reset, because
-populations come out over days rather than at once. Trapping after exclusion —
-not before — so we are not removing animals while the door is still open.
+populations come out over days rather than at once.
+
+**On the order of those two,** and it matters more than it sounds. Where a
+population is already inside, the sequence is trap, confirm quiet, then seal.
+Sealing a building with rodents still in it produces animals that cannot get out
+and die somewhere you cannot reach, which is a worse problem than the one you
+called about. On an empty structure — a vacant rental at turnover, a seasonal
+place before the wet months — we seal straight away. "Exclusion-first" describes
+where the money goes rather than which day the work happens:
+[exclusion and repairs](/services/exclusion-and-repairs/) sets out the same rule
+from the other side.
 
 **Monitoring.** We keep the line running until it goes quiet, and quiet means
 several visits with nothing, not one.
@@ -331,13 +340,21 @@ cleanup is part of the job rather than something we hand back to you.
 
 ## Which rodent, and where
 
-Two numbers worth having before the geography, both from our own call volume.
+Two things worth having before the geography.
 
-**Between the rats it runs about sixty-forty in favor of roof rats.** That is
-not the split most people expect, and it changes where a job starts: [roof rats](/pest-library/roof-rat/)
+**Which rat you have decides where the job starts.** [Roof rats](/pest-library/roof-rat/)
 work the upper half of a building, so a roof rat house is a roofline, soffit and
 overhanging-branch problem, while a Norway rat house is a foundation, crawlspace
 and drain problem. Guessing wrong means sealing the wrong half.
+
+We do not publish a ratio between the two, and that is deliberate. Our job
+records book this work as "rodent service" without recording which species was
+found, so any split we quoted would be an impression rather than a count. The
+Department of Fish and Wildlife names both as established in Washington and
+describes the same vertical division — Norway rats at ground level and in
+burrows, roof rats in trees, vines and attics — without ranking them by
+abundance in any one county. The identification above is what matters on your
+property; a county-wide percentage would not change what we seal.
 
 **Mice are the county's animal rather than the city's.** Inside Bellingham the
 calls are mostly rats. Mice take over wherever a property backs onto standing
