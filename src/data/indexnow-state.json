@@ -373,7 +373,7 @@
     "https://www.sasquatchpestcontrol.com/services/home-protection-plan/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/moth-control/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/remote-rodent-monitoring/": "2026-11-12",
-    "https://www.sasquatchpestcontrol.com/services/rodent-control/": "2026-11-12",
+    "https://www.sasquatchpestcontrol.com/services/rodent-control/": "2026-12-11",
     "https://www.sasquatchpestcontrol.com/services/silverfish-control/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/spider-control/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/stink-bug-control/": "2026-11-12",
@@ -404,12 +404,16 @@
     "https://www.sasquatchpestcontrol.com/services/cockroach-control/are-there-cockroaches-in-washington/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/spider-control/brown-recluse-spiders-in-washington/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/attic-insulation/": "2026-11-12",
-    "https://www.sasquatchpestcontrol.com/services/crawlspace-restoration/": "2026-11-12",
+    "https://www.sasquatchpestcontrol.com/services/crawlspace-restoration/": "2026-12-11",
     "https://www.sasquatchpestcontrol.com/services/mosquito-control/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/tick-control/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/vole-control/": "2026-11-12"
   },
   "runs": [
+    {
+      "at": "2026-12-11T17:56:30.143Z",
+      "count": 2
+    },
     {
       "at": "2026-12-08T00:48:59.967Z",
       "count": 3
