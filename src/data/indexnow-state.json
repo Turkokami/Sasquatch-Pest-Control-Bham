@@ -361,15 +361,15 @@
     "https://www.sasquatchpestcontrol.com/services/ant-control/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/bed-bug-control/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/bee-removal/": "2026-11-12",
-    "https://www.sasquatchpestcontrol.com/services/beetle-control/": "2026-11-12",
+    "https://www.sasquatchpestcontrol.com/services/beetle-control/": "2026-12-14",
     "https://www.sasquatchpestcontrol.com/services/carpenter-bee-control/": "2026-11-12",
-    "https://www.sasquatchpestcontrol.com/services/centipede-control/": "2026-11-12",
+    "https://www.sasquatchpestcontrol.com/services/centipede-control/": "2026-12-14",
     "https://www.sasquatchpestcontrol.com/services/cockroach-control/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/commercial-pest-control/": "2026-11-12",
-    "https://www.sasquatchpestcontrol.com/services/earwig-control/": "2026-11-12",
+    "https://www.sasquatchpestcontrol.com/services/earwig-control/": "2026-12-14",
     "https://www.sasquatchpestcontrol.com/services/exclusion-and-repairs/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/flea-control/": "2026-11-12",
-    "https://www.sasquatchpestcontrol.com/services/fly-control/": "2026-11-12",
+    "https://www.sasquatchpestcontrol.com/services/fly-control/": "2026-12-14",
     "https://www.sasquatchpestcontrol.com/services/home-protection-plan/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/moth-control/": "2026-11-12",
     "https://www.sasquatchpestcontrol.com/services/remote-rodent-monitoring/": "2026-11-12",
@@ -410,6 +410,10 @@
     "https://www.sasquatchpestcontrol.com/services/vole-control/": "2026-11-12"
   },
   "runs": [
+    {
+      "at": "2026-12-14T15:41:00.717Z",
+      "count": 4
+    },
     {
       "at": "2026-12-11T17:56:30.143Z",
       "count": 2
