@@ -1,0 +1,101 @@
+---
+/**
+ * /thank-you/ — where the GoHighLevel lead form sends people after they submit.
+ *
+ * WHY THIS EXISTS. The lead form is an iframe on link.sasquatchpestcontrol.com,
+ * a different origin, so nothing on this site can see a submission happen.
+ * GA4 therefore records calls (call_click) and the form scrolling into view
+ * (form_view) but has never recorded a single submission — the one event that
+ * marks a lead. A redirect to a first-party page is the fix, because a pageview
+ * is something this site can observe without reading across an origin
+ * boundary.
+ *
+ * It is also how the old site worked. /thank-you/, /ty-inspection/ and
+ * /ty-instant-price/ all existed on the WordPress site and all three were
+ * still 301ing to /contact/ in the redirect map — three thank-you pages means
+ * the form was set to redirect on submit until the September 2026 rebuild
+ * dropped it. This restores that rather than inventing it.
+ *
+ * THE PAGE DOES NOTHING UNTIL THE FORM POINTS AT IT. The redirect is a setting
+ * inside the owner's GoHighLevel account, not anything in this repo. Shipping
+ * the page first is deliberate: flipping the setting against a URL that 404s
+ * would still capture the lead, but the customer would be told the website is
+ * broken at the exact moment they trusted it.
+ *
+ * NOINDEX, and it has to be. A thank-you page in search results is a page that
+ * tells strangers their enquiry was received when they never sent one, and it
+ * competes with /contact/ for the query that should land there.
+ *
+ * NO LEAD FORM ON IT. BaseLayout puts the form at the foot of every page; on
+ * this one that would ask somebody to submit the thing they just submitted.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../data/business';
+
+const path = '/thank-you/';
+const tel = business.phone.replace(/[^0-9]/g, '');
+const r = business.responseTime;
+
+/* The response promise carries its own scope, and that is not decoration.
+   business.ts is explicit: "A bare 'usually one to two days' on a Skagit page
+   is a promise nobody made." This page is reachable from every page on the
+   site, Skagit towns included, so the scope stays inside the sentence. */
+const within = `${r.typicalDaysMin} to ${r.typicalDaysMax} days in ${r.scope}`;
+---
+
+<BaseLayout
+  path={path}
+  title="Thanks — we have your message"
+  description="Your message reached Sasquatch Pest Control. Here is what happens next, and the number to call if it cannot wait."
+  kind="page"
+  noindex={true}
+  leadForm={false}
+>
+  <h1>Thanks — we have your message</h1>
+
+  <div class="prose">
+    <p>
+      It came through. Somebody here will read it, and you do not need to send
+      it again.
+    </p>
+
+    <h2>What happens next</h2>
+    <p>
+      We normally come back to people within <strong>{within}</strong>, and
+      around <strong>{r.peakDays} days</strong> at {r.peakLabel}, when the phone
+      runs hot and everybody calls in the same fortnight. If you are in Skagit
+      County we will usually fold you into the next scheduled route day rather
+      than making a special trip, which is why that one can take a little
+      longer.
+    </p>
+    <p>
+      When we do get hold of you we will ask what you have seen and where, and
+      we will usually ask for a photograph. That is not a delaying tactic — a
+      clear photo settles the identification in a couple of minutes and decides
+      whether you need a visit at all. A fair number of calls end there, with
+      us telling you that what you have does not need treating.
+    </p>
+
+    <h2>If it cannot wait</h2>
+    <p>
+      Call <a href={`tel:+1${tel}`}>{business.phone}</a>. A wasp nest by a door
+      somebody has to use, a rodent loose in living space, or anything with a
+      stinging insect and an allergy in the house is worth a phone call rather
+      than a form.
+    </p>
+
+    <h2>While you wait</h2>
+    <p>
+      If you want to work out what you are dealing with in the meantime, the
+      <a href="/pest-library/">pest library</a> covers the species that actually
+      turn up in this corner of Washington, and says plainly when one of them is
+      not worth treating. The
+      <a href="/guides/whatcom-county-pest-calendar/">Whatcom County pest calendar</a>
+      sets out which pests run in which months here, built from our own job
+      records rather than from national averages. And
+      <a href="/what-we-use/">what we use</a> lists every product we apply with
+      its registration number and its label attached, which is worth a look
+      before anybody treats anything at your address.
+    </p>
+  </div>
+</BaseLayout>

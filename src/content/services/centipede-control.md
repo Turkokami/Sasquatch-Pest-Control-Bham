@@ -1,7 +1,7 @@
 ---
 service: centipede-control
-title: "Centipede & Millipede Control in Bellingham, WA"
-description: "Centipede and millipede control for Bellingham and Whatcom County. Both are moisture indicators — and one of them is on your side. Call 360-410-2199."
+title: "Millipedes or Centipedes? Control in Bellingham WA"
+description: "How to tell a millipede from a centipede, why they come indoors, and which of the two is worth keeping. Whatcom County. Call 360-410-2199."
 h1: "Centipede & Millipede Control in Whatcom County"
 answer: "Centipedes and millipedes are both telling you the same thing: somewhere is too damp. House centipedes are predators that eat silverfish, roaches and spiders, so their arrival usually means there is prey worth eating. Dry the space, reduce the prey, close the gaps, and both leave."
 expert: kristofer-elling

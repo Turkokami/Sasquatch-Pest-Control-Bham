@@ -1,7 +1,7 @@
 ---
 service: beetle-control
 title: "Carpet Beetle & Pantry Pest Control | Bellingham WA"
-description: "Carpet beetle and pantry beetle control for Bellingham and Whatcom County. Both are source problems — find it and the treatment is short. 360-410-2199."
+description: "Holes in wool, or beetles in the flour? Both are source problems — find the source and the treatment is short. Whatcom County. 360-410-2199."
 h1: "Beetle & Pantry Pest Control in Whatcom County"
 answer: "Carpet beetles and pantry beetles are both source problems. The adults you see are looking for a way out; the damage is done by larvae feeding somewhere specific — a wool rug, a bird nest in a soffit, a bag of flour at the back of a cupboard. Find the source and the job is short."
 expert: kristofer-elling

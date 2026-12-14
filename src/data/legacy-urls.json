@@ -95,7 +95,8 @@
     "Also 11 Nov 2026: leave-a-review moved from /contact/ to the new /review/.",
     "53 impressions, but it is the one legacy URL whose subject the new site now",
     "has an exact page for.",
-    "privacy-policy -> /privacy/ added 9 Dec 2026. Not in the live inventory above (that came from the WordPress sitemap index), but the September coverage export records it as NOT COVERED with 7 impressions, and /privacy/ is the page it wants. /terms-conditions/ is the other uncovered page there - 33 impressions, 2 clicks, position 14 - and is deliberately NOT redirected: this site has no terms page, and pointing a terms URL at the privacy page answers a legal question with the wrong document. That needs a page the owner approves, not a rule."
+    "privacy-policy -> /privacy/ added 9 Dec 2026. Not in the live inventory above (that came from the WordPress sitemap index), but the September coverage export records it as NOT COVERED with 7 impressions, and /privacy/ is the page it wants. /terms-conditions/ is the other uncovered page there - 33 impressions, 2 clicks, position 14 - and is deliberately NOT redirected: this site has no terms page, and pointing a terms URL at the privacy page answers a legal question with the wrong document. That needs a page the owner approves, not a rule.",
+    "thank-you moved from map to unchanged on 14 Dec 2026. It redirected to /contact/ because the rebuild shipped no thank-you page; there is one now, at the same path the WordPress site used, so the rule would shadow it. ty-inspection and ty-instant-price deliberately still point at /contact/: somebody arriving on one of those cold has not just submitted anything, and telling them we received a message they never sent would be worse than sending them to the contact page."
   ],
   "map": {
     "meridian-bellingham-wa-pest-control": "/locations/bellingham/",
@@ -281,7 +282,6 @@
     "the-squatch-blog": "/blog/",
     "ty-inspection": "/contact/",
     "ty-instant-price": "/contact/",
-    "thank-you": "/contact/",
     "pest-control-coupons": "/contact/",
     "🕷️-tiny-black-spiders-in-washington-state-what-you-need-to-know-🕸️": "/services/spider-control/",
     "%F0%9F%95%B7%EF%B8%8F-tiny-black-spiders-in-washington-state-what-you-need-to-know-%F0%9F%95%B8%EF%B8%8F": "/services/spider-control/",
@@ -352,6 +352,7 @@
     "gallery",
     "locations",
     "pest-library",
+    "thank-you",
     "trusted-partners"
   ],
   "live": [

@@ -1,7 +1,7 @@
 ---
 service: fly-control
-title: "Fly & Gnat Control in Bellingham, WA"
-description: "Cluster fly, fruit fly, drain fly and fungus gnat control for Bellingham and Whatcom County. Which fly you have tells us where the source is. 360-410-2199."
+title: "Cluster, Fruit & Drain Fly Control | Bellingham WA"
+description: "Which fly you have tells us where the source is — drain, fruit, cluster or fungus gnat. Control for Whatcom County. Call 360-410-2199."
 h1: "Fly & Gnat Control in Bellingham & Whatcom County"
 answer: "Flies are a symptom. Killing the adults you can see changes nothing, because something is breeding somewhere — and which species you have tells us where to look. The exception is cluster flies, which breed outdoors and overwinter in your walls, so that one is exclusion rather than treatment."
 expert: kristofer-elling

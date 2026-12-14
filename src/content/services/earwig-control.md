@@ -1,7 +1,7 @@
 ---
 service: earwig-control
-title: "Earwig & Sowbug Control in Bellingham, WA"
-description: "Earwig, sowbug and pillbug control for Bellingham and Whatcom County. They live in the mulch, not the house — here is what actually works. 360-410-2199."
+title: "Earwigs in the House? Control for Bellingham, WA"
+description: "Why earwigs turn up indoors all at once, and what actually stops them. Earwig, sowbug and pillbug control for Whatcom County. Call 360-410-2199."
 h1: "Earwig, Sowbug & Pillbug Control in Whatcom County"
 answer: "Earwigs live outdoors in damp mulch, leaf litter and under anything lying on the ground. They wander indoors and die there without breeding, so interior spraying achieves very little. What works is drying and clearing the first few feet around the foundation, and closing the gaps they come through."
 expert: kristofer-elling

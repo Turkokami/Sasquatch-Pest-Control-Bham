@@ -69,7 +69,14 @@ const label = offerLabelShort(freeInspectionForPath(path), lang);
    to Google, and putting a "request a free inspection" form under it turns a
    thank-you into a second sales pitch. The bar still offers the form, pointed
    at /contact/, so a reader who arrived here wanting service is not stranded. */
-const NO_FORM = new Set(['/network/', '/privacy/', '/es/privacidad/', '/image-use/', '/review/', '/es/resena/']);
+/* /thank-you/ joined on 14 Dec 2026, and it is the clearest case of the lot:
+   the page exists because somebody just submitted the form, so the one thing
+   the bar must not do is point at a form that is not on the page. The harness
+   caught it rather than a reader — check 1c failed the build with "links to
+   #lead-form, which is not an id on that page", which is the check earning
+   its place. The bar still offers the form at /contact/, for the reader who
+   wants to send a second, different enquiry. */
+const NO_FORM = new Set(['/network/', '/privacy/', '/es/privacidad/', '/image-use/', '/review/', '/es/resena/', '/thank-you/']);
 const hasFormOnPage = !NO_FORM.has(path);
 const contactPath = lang === 'es' ? '/es/contacto/' : '/contact/';
 const formHref = hasFormOnPage ? `#${LEAD_FORM_ID}` : `${contactPath}#${LEAD_FORM_ID}`;
