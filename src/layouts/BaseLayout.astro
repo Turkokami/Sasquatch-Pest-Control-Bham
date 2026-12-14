@@ -257,6 +257,14 @@ const ld = graphScript({ ...schemaProps, title: finalTitle, description: finalDe
     <title>{finalTitle}</title>
     <meta name="description" content={finalDesc} />
     <link rel="canonical" href={canonical} />
+    {/* Agentic Resource Discovery manifest, written by scripts/sitemap.mjs.
+        TWO rel tokens on purpose, not a typo. The ARD spec (v0.91) makes
+        rel="ard" the discovery link and consumers MUST honour it; Lighthouse
+        13.5's gatherer only matches link[rel~="ai-catalog" i], the relation
+        the same spec calls legacy. rel accepts a space-separated token list,
+        so one tag answers both without serving a second manifest at the
+        deprecated path. Drop "ai-catalog" once the audit follows the spec. */}
+    <link rel="ard ai-catalog" href={`${SITE}/.well-known/ard.json`} type="application/json" />
     {alternates.map((a) => (
       <link rel="alternate" hreflang={a.hreflang} href={a.href} />
     ))}

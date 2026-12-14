@@ -181,13 +181,53 @@ fs.writeFileSync(path.join(DIR, 'sitemap.xml'), index);
    right answer is that it should not be reachable from the public domain at
    all; until it moves to its own subdomain this keeps crawlers off it. The
    board's own login gate is the real protection and this is the belt. */
+/* Agentmap: points at the ARD manifest written below. It sits here rather than
+   only at /.well-known/ard.json because of a version split in the audit that
+   is the file's only known consumer. Lighthouse 13.5's gatherer looks, in
+   order, for this robots.txt line, then link[rel~="ai-catalog"], then an
+   ai-catalog Link header, then /.well-known/ai-catalog.json — it never asks
+   for ard.json. The ARD spec (v0.91, 26 Aug 2026) meanwhile makes ard.json the
+   one path and tells publishers to move off ai-catalog.json. Naming the file
+   here satisfies the older audit without publishing a second copy at a path
+   the spec deprecates. */
 const robots = `User-agent: *
 Allow: /
 Disallow: /office/
 
 Sitemap: ${SITE}/sitemap.xml
+Agentmap: ${SITE}/.well-known/ard.json
 `;
 fs.writeFileSync(path.join(DIR, 'robots.txt'), robots);
+
+/* /.well-known/ard.json — Agentic Resource Discovery manifest.
+   https://agenticresourcediscovery.org/spec/ v0.91, status: Proposal.
+
+   THE HONEST CLAIM IS THE SAME ONE MADE FOR llms.txt BELOW: this file has one
+   known consumer, Lighthouse's Agentic Browsing category, and it should never
+   be described to the owner as a ranking or citation measure. Google states
+   that category carries no score and is not tied to search. It is published
+   because it costs one generated file and because the spec's discovery layer
+   is the same idea as llms.txt, which this site already serves.
+
+   WHAT IT DECLARES, AND WHAT IT DELIBERATELY DOES NOT. ARD advertises
+   resources an agent can consume. This site has exactly two that qualify —
+   the llms.txt index and the llms-full.txt corpus — and they are what is
+   listed. There is no MCP server here and no public API, so none is claimed.
+   An entry pointing at something that does not answer a question would be the
+   same dishonesty as a service page for work we do not sell.
+
+   `type` is text/plain because that is the Content-Type the host actually
+   returns for both files. The llmstxt.org format is Markdown by convention,
+   but declaring text/markdown while serving text/plain would be describing
+   the resource as something it is not delivered as.
+
+   No `updatedAt`. It is optional, and a build-time timestamp on a file whose
+   content did not change is exactly the fake-freshness problem that the
+   sitemap lastmod fix removed from this codebase on 12 Nov 2026.
+
+   llms-full.txt is written by scripts/ai-files.mjs, the next step in the same
+   build, so it does not exist on disk at this moment but is always served
+   alongside this manifest. */
 
 console.log(
   `sitemap.xml — index of ${written.length} tier sitemaps, ${total} indexable URLs ` +
@@ -232,6 +272,43 @@ if (!bizName || !bizPhone || !bizEmail) {
   console.error('llms.txt — could not read name, phone and email from src/data/business.ts');
   process.exit(1);
 }
+
+const ardHost = SITE.replace(/^https?:\/\//, '');
+const ard = {
+  entries: [
+    {
+      identifier: `urn:air:${ardHost}:corpus:llms-index`,
+      displayName: `${bizName} — site index for language models`,
+      type: 'text/plain',
+      url: `${SITE}/llms.txt`,
+      description:
+        'Every indexable page on the site with its title and description, the business facts, and an explicit statement of the work this company does not take on.',
+      tags: ['pest-control', 'bellingham', 'whatcom-county', 'washington'],
+      representativeQueries: [
+        'who does pest control in Bellingham, Washington',
+        'does Sasquatch Pest Control do squirrel, bird or mole work',
+        'pest control in Whatcom County that handles crawlspaces',
+      ],
+    },
+    {
+      identifier: `urn:air:${ardHost}:corpus:llms-full`,
+      displayName: `${bizName} — full site text`,
+      type: 'text/plain',
+      url: `${SITE}/llms-full.txt`,
+      description:
+        'The full text of every indexable page on the site in one file, including the pest library, the service pages and the guides, with their sources cited in the text.',
+      tags: ['pest-control', 'bellingham', 'whatcom-county', 'washington'],
+      representativeQueries: [
+        'which spiders in Washington are dangerous',
+        'when are wasps worst in Whatcom County',
+        'how much Lyme disease is there in Washington state',
+      ],
+    },
+  ],
+};
+fs.mkdirSync(path.join(DIR, '.well-known'), { recursive: true });
+fs.writeFileSync(path.join(DIR, '.well-known', 'ard.json'), JSON.stringify(ard, null, 2) + '\n');
+console.log(`ard.json — ${ard.entries.length} entries, discoverable via robots.txt Agentmap`);
 
 const en = (tier) => (byTier.get(tier) || []).filter((e) => !e.url.startsWith('/es/'));
 const list = (entries) =>
