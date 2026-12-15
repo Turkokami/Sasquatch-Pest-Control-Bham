@@ -19,11 +19,14 @@
  *   2. Geo, blog and page URLs, listed in src/data/legacy-urls.json, which was
  *      populated on 31 Aug 2026 from the live WordPress sitemap index.
  *
- * FOUR CHECKS RUN ON EVERY INVOCATION.
+ * FIVE CHECKS RUN ON EVERY INVOCATION.
  *   - no self-loops, no duplicate sources, no chains
  *   - every URL in the live inventory is either mapped or recorded as an
  *     unchanged path (the coverage check — this is what gates cutover)
  *   - every target resolves to a page that exists in dist/, when dist/ is built
+ *   - no rule shadows a page we actually built
+ *   - the URL GoHighLevel sends a submitted lead form to is on our origin,
+ *     is built, and is not shadowed (added 15 Dec 2026 — see business.ts)
  *   - rules covering paths absent from today's sitemap are reported, not hidden
  *
  * Any of the first three failing exits non-zero.
@@ -409,6 +412,70 @@ if (fs.existsSync(dist)) {
     );
   } else {
     console.log(`\x1b[32mno rule shadows a built page\x1b[0m`);
+  }
+
+  /* ---- the GoHighLevel form must land somewhere real ---------------------
+     The handoff between the site and the CRM, which nothing checked until
+     15 Dec 2026.
+
+     GHL's form is configured to navigate the parent tab to a URL on this
+     site after a visitor submits. That URL is a fact about a system this
+     repo cannot see, so it is written down in business.crmForm.postSubmit
+     and checked here against what the build actually produced.
+
+     This is the one redirect on the site that carries a customer who has
+     just handed over their phone number, and it is the one that was broken
+     for three months — /thank-you/ was a mapped legacy URL, so every
+     submission 308'd to /contact/ and landed on a blank form. The shadow
+     check above would have caught it the moment the page shipped; what was
+     missing is that nothing knew the form pointed there at all.
+
+     Three assertions, because there are three ways to break it:
+       1. the URL is on our own origin, spelled exactly like SITE — a missing
+          www costs every submitter an extra hop, which is what it did
+       2. the path is a page that exists in dist/
+       3. no redirect rule shadows that path
+
+     When this fires, do NOT delete the check. Either the page needs
+     restoring, or the slug belongs in "unchanged" in legacy-urls.json, or
+     the owner changed the setting in GHL and business.ts needs updating to
+     match — and in that last case the new URL has to be checked too. */
+  const bizSrc = fs.readFileSync(path.join(root, 'src/data/business.ts'), 'utf8');
+  const SITE = (bizSrc.match(/export const SITE = '([^']+)'/) || [])[1];
+  const post = (bizSrc.match(/postSubmit:\s*\{[\s\S]*?url:\s*'([^']+)'/) || [])[1];
+  const action = (bizSrc.match(/postSubmit:\s*\{[\s\S]*?action:\s*'([^']+)'/) || [])[1];
+
+  if (!SITE || !post || !action) {
+    problems.push(
+      'business.crmForm.postSubmit is missing or unreadable — the lead form\'s ' +
+        'landing page is unchecked. Restore it rather than removing this check.',
+    );
+  } else if (action !== 'redirect') {
+    console.log(`\x1b[2mGHL form posts an inline message, not a redirect — no landing page to check\x1b[0m`);
+  } else if (!post.startsWith(`${SITE}/`)) {
+    problems.push(
+      `GHL form redirects to ${post}, which is not on ${SITE} — a visitor who ` +
+        `just submitted the form takes an extra hop, or leaves the site entirely`,
+    );
+  } else {
+    const landing = post.slice(SITE.length).split('?')[0].split('#')[0];
+    const rel = landing.replace(/^\/+|\/+$/g, '');
+    const file = rel === '' ? path.join(dist, 'index.html') : path.join(dist, rel, 'index.html');
+    const shadow = redirects.find((r) => r.from.split('?')[0] === landing);
+    if (!fs.existsSync(file)) {
+      problems.push(
+        `GHL form redirects to ${post}, but ${landing} is not a built page — ` +
+          `every submitted form would land on a 404 or a redirect`,
+      );
+    } else if (shadow) {
+      problems.push(
+        `GHL form redirects to ${post}, but a rule sends ${landing} to ${shadow.to} ` +
+          `— submitters never reach it. Move the slug from "map" to "unchanged" ` +
+          `in src/data/legacy-urls.json`,
+      );
+    } else {
+      console.log(`\x1b[32mGHL form lands on ${landing}, which is built and unshadowed\x1b[0m`);
+    }
   }
 } else {
   console.log('\x1b[2mdist/ not built — target existence not checked this run\x1b[0m');

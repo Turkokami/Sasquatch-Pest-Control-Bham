@@ -1225,6 +1225,39 @@ export const business = {
     name: 'GET A FREE ESTIMATE',
     /** GHL's stored height, used to reserve space before the frame paints. */
     height: 321,
+
+    /* WHERE A SUBMITTED FORM SENDS THE VISITOR — a setting that lives in
+       GoHighLevel, recorded here because this repo depends on it and had no
+       way to know it.
+
+       WHAT THIS COST. From the rebuild on 2 Sep 2026 until 14 Dec 2026 the
+       form was set to redirect to /thank-you/, a path the rebuild never
+       shipped. legacy-urls.json mapped that old WordPress URL to /contact/,
+       so the rule written to catch stray old links was catching live form
+       submissions instead: submit → 308 → /contact/ → a blank form. Every
+       internal signal stayed green the whole time. Leads arrived, workflows
+       fired, notification emails went out — because GHL records the contact
+       BEFORE it tells the browser where to go. The only broken part was what
+       the customer saw, and nothing on either side was watching that.
+
+       It took three months to find because the two halves of the funnel each
+       knew half the answer. This file knew which URLs exist; GHL knew where
+       it sent people; neither ever asked the other. Writing the setting down
+       here is what lets scripts/redirects.mjs check it on every build.
+
+       KEEP THIS IN STEP WITH GHL. If the owner changes the form's on-submit
+       action, change it here in the same sitting — a stale record is worse
+       than none, because the build check will pass against a URL nobody uses.
+       The url must stay absolute and on SITE's exact origin: the www. was
+       missing until 15 Dec 2026, which cost every submitter a redirect hop. */
+    postSubmit: {
+      /** 'redirect' = GHL navigates the parent tab. 'message' = inline text, no page. */
+      action: 'redirect' as const,
+      /** Absolute, with www, trailing slash — exactly as pasted into GHL. */
+      url: 'https://www.sasquatchpestcontrol.com/thank-you/',
+      /** When this was last read off the GHL form's own settings screen. */
+      confirmed: '2026-12-15',
+    },
   },
 
   socials: [
